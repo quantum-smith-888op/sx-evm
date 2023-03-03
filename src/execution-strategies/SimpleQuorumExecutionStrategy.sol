@@ -45,10 +45,6 @@ abstract contract SimpleQuorumExecutionStrategy is IExecutionStrategy {
         }
     }
 
-    function getQuorum(Proposal memory proposal) external pure override returns (uint256) {
-        return abi.decode(proposal.executionStrategy.params, (uint256));
-    }
-
     function _quorumReached(
         uint256 _quorum,
         uint256 _votesFor,
